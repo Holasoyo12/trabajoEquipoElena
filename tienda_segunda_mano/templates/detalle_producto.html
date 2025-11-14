@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ producto.titulo }} - Tienda de Segunda Mano{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        {% if producto.imagen %}
+        <img src="{{ producto.imagen.url }}" class="img-fluid rounded" alt="{{ producto.titulo }}">
+        {% else %}
+        <img src="{% static 'images/no-image.jpg' %}" class="img-fluid rounded" alt="Sin imagen">
+        {% endif %}
+    </div>
+    <div class="col-md-6">
+        <a href="{% url 'productos:catalogo' %}" class="btn btn-outline-primary mb-3">Volver al Catálogo</a>
+        <h1>{{ producto.titulo }}</h1>
+        <p class="h4 text-primary">${{ producto.precio }}</p>
+        <p><strong>Categoría:</strong> {{ producto.categoria }}</p>
+        <p><strong>Ubicación:</strong> {{ producto.ubicacion }}</p>
+        <p><strong>Vendedor:</strong> {{ producto.vendedor.username }}</p>
+        <p><strong>Publicado:</strong> {{ producto.created|date:"d/m/Y" }}</p>
+        <p>{{ producto.descripcion }}</p>
+
+        {% if user.is_authenticated %}
+        <button class="btn btn-success btn-lg">Contactar Vendedor</button>
+        <button class="btn btn-outline-secondary">Agregar a Favoritos</button>
+        {% else %}
+        <p><a href="{% url 'usuarios:login' %}">Inicia sesión</a> para contactar al vendedor.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Reseñas -->
+<div class="mt-5">
+    <h3>Reseñas del Vendedor</h3>
+    {% for resena in resenas %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">{{ resena.autor.username }}</h5>
+            <p class="card-text">{{ resena.comentario }}</p>
+            <small class="text-muted">{{ resena.created|date:"d/m/Y" }}</small>
+        </div>
+    </div>
+    {% empty %}
+    <p>No hay reseñas aún.</p>
+    {% endfor %}
+</div>
+{% endblock %}

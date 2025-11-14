@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sobre Nosotros - SecondChance{% endblock %}
+
+{% block content %}
+<h1>Sobre Nosotros</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <h3>Nuestra Misión</h3>
+        <p>Conectar a compradores y vendedores de productos de segunda mano de manera segura, confiable y accesible. Promovemos el consumo responsable y sostenible al dar una segunda vida a los objetos.</p>
+
+        <h3>Nuestra Visión</h3>
+        <p>Ser la plataforma líder en comercio de segunda mano en la región, fomentando una comunidad de usuarios satisfechos y confiados.</p>
+
+        <h3>Valores</h3>
+        <ul>
+            <li><strong>Confianza:</strong> Verificamos productos y usuarios.</li>
+            <li><strong>Transparencia:</strong> Información clara y honesta.</li>
+            <li><strong>Sostenibilidad:</strong> Promovemos el reciclaje y reutilización.</li>
+            <li><strong>Accesibilidad:</strong> Plataforma fácil de usar para todos.</li>
+        </ul>
+    </div>
+    <div class="col-md-6">
+        <img src="{% static 'images/about.jpg' %}" alt="Sobre nosotros" class="img-fluid rounded">
+    </div>
+</div>
+
+<div class="mt-5">
+    <h3>¿Por qué elegirnos?</h3>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="text-center">
+                <i class="fas fa-shield-alt fa-3x text-teal mb-3"></i>
+                <h5>Seguridad</h5>
+                <p>Protección de datos y transacciones seguras.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="text-center">
+                <i class="fas fa-search fa-3x text-teal mb-3"></i>
+                <h5>Búsqueda Avanzada</h5>
+                <p>Encuentra exactamente lo que buscas.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="text-center">
+                <i class="fas fa-star fa-3x text-gold mb-3"></i>
+                <h5>Reseñas</h5>
+                <p>Sistema de calificaciones para confianza.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
